@@ -1,7 +1,8 @@
 import React from "react";
-import {cn} from "../lib/utils";
+import { cn } from "../lib/utils";
 import Spinner from "./ui/spinner";
-import {BotIcon, UserIcon} from "lucide-react";
+import { BotIcon, UserIcon } from "lucide-react";
+import { MessageContent } from "./message-content";
 
 export type Message = { role: "user" | "assistant"; content: string };
 
@@ -21,6 +22,14 @@ export function MessageContainer({ role, children }: React.PropsWithChildren<{ r
                 {children}
             </div>
         </div>
+    );
+}
+
+export function MessageComponent({ message }: { message: Message }) {
+    return (
+        <MessageContainer role={message.role}>
+            <MessageContent content={message.content} />
+        </MessageContainer>
     );
 }
 
